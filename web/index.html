@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Crop Yield Prediction</title>
+</head>
+
+<body>
+
+    <h2>Crop Yield Prediction</h2>
+
+    Rainfall (mm)
+    <input id="rainfall"><br><br>
+
+    Temperature (°C)
+    <input id="temperature"><br><br>
+
+    Soil Quality (1-10)
+    <input id="soil"><br><br>
+
+    Humidity (%)
+    <input id="humidity"><br><br>
+
+    <button onclick="predict()">Predict Yield</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+
+        async function predict() {
+
+            let rainfall = document.getElementById("rainfall").value
+            let temperature = document.getElementById("temperature").value
+            let soil = document.getElementById("soil").value
+            let humidity = document.getElementById("humidity").value
+
+            let response = await fetch("http://localhost:5000/predict", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    rainfall: rainfall,
+                    temperature: temperature,
+                    soil: soil,
+                    humidity: humidity
+                })
+            })
+
+            let data = await response.json()
+
+            document.getElementById("result").innerText =
+                "Predicted Yield: " + data.predicted_yield + " tons/hectare"
+
+        }
+
+    </script>
+
+</body>
+
+</html>
